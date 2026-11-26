@@ -1,14 +1,15 @@
 package yugioh;
 
 
-import java.util.ArrayList;
+
 import java.util.Scanner;
  // attributs et valeur initiale des points de vie (4000)
  
     public class Joueur {
      private String nom;
      private int pointsdevie=4000 ;
-     private ArrayList<Carte> main =new ArrayList<>();
+     private Carte[] main =new Carte[10];
+     private int nbreCartes=0;
      private Monstre terrain; 
   
   public Joueur ( String nom) { this.nom=nom;}
@@ -19,14 +20,22 @@ import java.util.Scanner;
   
  // une mèthode pour ajouter une carte a la main 
   
-  public void ajouterUneCarte(Carte c) {main.add(c);}
+  public void ajouterUneCarte(Carte c) {
+	  if ( nbreCartes< main.length) {
+		  main[nbreCartes]=c;
+		  nbreCartes++;
+	  }else { 
+		  System.out.println("la main de "  + nom + " est pleine");
+		  
+	  }
+  }
   
   // une mèthode pour afficher les cartes dispo
   
   public void afficherLesCartes() {
 	  System.out.println("les cartes disponible dans la main de "+ nom +":");
-	  for ( int i =0; i < main.size(); i++ ) {
-		  System.out.println((i+1)+"." + main.get(i)); }
+	  for ( int i =0; i < nbreCartes ; i++ ) {
+		  System.out.println((i+1)+"." + main[i]);}
   }
   
   //invocation d'un monstre
@@ -35,7 +44,7 @@ import java.util.Scanner;
 	 if (terrain !=null ) {
 		 System.out.println("Il y a un monstre sur le terrain , impossible d'en ajouter un autre "); return;}
 	 
-	 if (main.isEmpty()) { System.out.println("la main est vide ");return;}
+	 if (nbreCartes==0) { System.out.println("la main est vide ");return;}
 	 
 	 
 	 
@@ -48,10 +57,12 @@ import java.util.Scanner;
     
     
  //3: verifier si la carte choisie existe dans la main 
-    if (choix<1 || choix>main.size()) {
+    if (choix<1 || choix>nbreCartes) {
     	System.out.println("cette carte n'existe pas .");return;
     }
-	  Carte carte =main.get(choix-1);
+    
+    int indx=choix-1;
+	  Carte carte =main[indx];
 	  
 	  
 // verifier qu'il sagit bien d'un monstre 
@@ -61,7 +72,10 @@ import java.util.Scanner;
 	  }
 	  
 // 4:Retirer la carte choisie de la main du joueur 
-	  main.remove(choix-1);
+	  for (int i=indx ; i<nbreCartes-1 ; i++) {
+		  main[i]=main[i+1];
+	  } main[nbreCartes-1]=null;
+	  nbreCartes--;
 	  
 	  
 //5: ajouter le monstre choisi sur le terrain 
