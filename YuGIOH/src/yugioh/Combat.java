@@ -3,7 +3,7 @@ package yugioh;
 public class Combat {
 
 	//1.identification du joueur qui attaque et le joueur qui defend
-	public static boolean lancerCombat(Joueur attaquant, Joueur defenseur, Monstre monstreAttaquant) {
+	public static boolean LancerCombat(Joueur attaquant, Joueur defenseur, Monstre monstreAttaquant) {
         
 		//2.recuperation du monstre choisi
 	    Monstre monstreAdverse = defenseur.getTerrain();
