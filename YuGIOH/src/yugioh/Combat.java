@@ -23,15 +23,15 @@ public class Combat {
 	    //4.comparaison 
 	    if (atkAttaquant == atkAdverse) {
 	    	//cas1 : retirer les 2 monstres du terrain
-	        attaquant.retirerleMonstre();
-	        defenseur.retirerleMonstre();
+	        attaquant.RetirerLemonstre();
+	        defenseur.RetirerLemonstre();
 	    } else if (atkAttaquant > atkAdverse) {
 	    	//cas2 : retirer le monstre adverse de son terrain et attaquant reste 
-	    	defenseur.retirerleMonstre();
+	    	defenseur.RetirerLemonstre();
 	    } else {
 	    	//cas3 : nvl points de vie de l'attaquant 
 	        int difference = atkAdverse - atkAttaquant;
-	        attaquant.retirerleMonstre();
+	        attaquant.RetirerLemonstre();
 	        attaquant.subirdegats(difference);
 	    }
 	    
