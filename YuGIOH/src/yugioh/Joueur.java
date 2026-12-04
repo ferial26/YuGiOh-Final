@@ -16,7 +16,7 @@ import java.util.Scanner;
   public  String getNom() {return nom ;}
   public int getPointsdevie(){return pointsdevie ;}
   public Monstre getTerrain() {return terrain;}
-  public int getNombreCrtes() { return nbreCartes ;}
+  public int getNombreCartes() { return nbreCartes ;}
   
   
  // une mèthode pour ajouter une carte a la main 
