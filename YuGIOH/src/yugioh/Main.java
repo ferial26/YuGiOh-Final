@@ -77,7 +77,13 @@ public class Main {
             if (joueur1.estVaincu() || joueur2.estVaincu()) {
                 break;
             }
+            if (joueurActif.getTerrain() == null &&
+            joueurActif.getNombreCartes() == 0) {
 
+            System.out.println(joueurActif.getNom() + " n'a plus de monstres !");
+            System.out.println("Le joueur adverse gagne le duel !");
+              break;
+            }
             Joueur temporaire = joueurActif;
             joueurActif = joueurAdverse;
             joueurAdverse = temporaire;
