@@ -77,13 +77,18 @@ public class Main {
             if (joueur1.estVaincu() || joueur2.estVaincu()) {
                 break;
             }
-            if (joueurActif.getTerrain() == null &&
-            joueurActif.getNombreCartes() == 0) {
 
-            System.out.println(joueurActif.getNom() + " n'a plus de monstres !");
-            System.out.println("Le joueur adverse gagne le duel !");
-              break;
+            
+            boolean joueur1SansMonstre =
+                joueur1.getTerrain() == null && joueur1.getNombreCartes() == 0;
+
+            boolean joueur2SansMonstre =
+                joueur2.getTerrain() == null && joueur2.getNombreCartes() == 0;
+
+            if (joueur1SansMonstre || joueur2SansMonstre) {
+                break;
             }
+
             Joueur temporaire = joueurActif;
             joueurActif = joueurAdverse;
             joueurAdverse = temporaire;
@@ -93,7 +98,27 @@ public class Main {
 
         if (joueur1.estVaincu()) {
             System.out.println("Le gagnant est : " + joueur2.getNom());
-        } else {
+
+        } else if (joueur2.estVaincu()) {
+            System.out.println("Le gagnant est : " + joueur1.getNom());
+
+        } else if (joueur1.getTerrain() == null &&
+                   joueur1.getNombreCartes() == 0 &&
+                   joueur2.getTerrain() == null &&
+                   joueur2.getNombreCartes() == 0) {
+
+            System.out.println("Match nul !");
+
+        } else if (joueur1.getTerrain() == null &&
+                   joueur1.getNombreCartes() == 0) {
+
+            System.out.println("Yugi n'a plus de monstres !");
+            System.out.println("Le gagnant est : " + joueur2.getNom());
+
+        } else if (joueur2.getTerrain() == null &&
+                   joueur2.getNombreCartes() == 0) {
+
+            System.out.println("Kaiba n'a plus de monstres !");
             System.out.println("Le gagnant est : " + joueur1.getNom());
         }
 
