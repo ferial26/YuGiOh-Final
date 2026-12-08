@@ -1,6 +1,9 @@
 package yugioh;
 
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Main {
 
@@ -11,17 +14,29 @@ public class Main {
         Joueur joueur1 = new Joueur("Yugi");
         Joueur joueur2 = new Joueur("Kaiba");
 
-        joueur1.ajouterUneCarte(new Monstre("Dark Magician", "Magicien", 2500, 2100));
-        joueur1.ajouterUneCarte(new Monstre("Summoned Skull", "Demon", 2500, 1200));
-        joueur1.ajouterUneCarte(new Monstre("Red-Eyes Black Dragon", "Dragon", 2400, 2000));
-        joueur1.ajouterUneCarte(new Monstre("Celtic Guardian", "Guerrier", 1400, 1200));
-        joueur1.ajouterUneCarte(new Monstre("Feral Imp", "Demon", 1300, 1400));
+        // Creation des 10 cartes
+        List<Monstre> cartes = new ArrayList<>();
 
-        joueur2.ajouterUneCarte(new Monstre("Blue-Eyes White Dragon", "Dragon", 3000, 2500));
-        joueur2.ajouterUneCarte(new Monstre("Battle Ox", "Guerrier", 1700, 1000));
-        joueur2.ajouterUneCarte(new Monstre("Giant Soldier of Stone", "Roche", 1300, 2000));
-        joueur2.ajouterUneCarte(new Monstre("La Jinn", "Demon", 1800, 1000));
-        joueur2.ajouterUneCarte(new Monstre("Ryu-Kishin", "Demon", 1000, 500));
+        cartes.add(new Monstre("Dark Magician", "Magicien", 2500, 2100));
+        cartes.add(new Monstre("Summoned Skull", "Demon", 2500, 1200));
+        cartes.add(new Monstre("Red-Eyes Black Dragon", "Dragon", 2400, 2000));
+        cartes.add(new Monstre("Celtic Guardian", "Guerrier", 1400, 1200));
+        cartes.add(new Monstre("Feral Imp", "Demon", 1300, 1400));
+
+        cartes.add(new Monstre("Blue-Eyes White Dragon", "Dragon", 3000, 2500));
+        cartes.add(new Monstre("Battle Ox", "Guerrier", 1700, 1000));
+        cartes.add(new Monstre("Giant Soldier of Stone", "Roche", 1300, 2000));
+        cartes.add(new Monstre("La Jinn", "Demon", 1800, 1000));
+        cartes.add(new Monstre("Ryu-Kishin", "Demon", 1000, 500));
+
+        // Melanger les 10 cartes aleatoirement
+        Collections.shuffle(cartes);
+
+        // Distribuer 5 cartes a chaque joueur
+        for (int i = 0; i < 5; i++) {
+            joueur1.ajouterUneCarte(cartes.get(i));
+            joueur2.ajouterUneCarte(cartes.get(i + 5));
+        }
 
         Joueur joueurActif;
         Joueur joueurAdverse;
@@ -41,10 +56,10 @@ public class Main {
             System.out.println("\n================================");
             System.out.println("Tour de " + joueurActif.getNom());
             System.out.println("================================");
+
             if (joueurActif.getTerrain() == null) {
                 joueurActif.invoquerMonstre(sc);
-            }
-             else {
+            } else {
                 System.out.println("Votre monstre est deja sur le terrain.");
             }
 
@@ -66,10 +81,6 @@ public class Main {
                 }
             }
 
-            System.out.println("\nPoints de vie :");
-            System.out.println(joueur1.getNom() + " : " + joueur1.getPointsdevie());
-            System.out.println(joueur2.getNom() + " : " + joueur2.getPointsdevie());
-
             System.out.println("\nEtat des terrains :");
             System.out.println(joueur1.getNom() + " : " + joueur1.getTerrain());
             System.out.println(joueur2.getNom() + " : " + joueur2.getTerrain());
@@ -78,7 +89,6 @@ public class Main {
                 break;
             }
 
-            
             boolean joueur1SansMonstre =
                 joueur1.getTerrain() == null && joueur1.getNombreCartes() == 0;
 
@@ -101,8 +111,7 @@ public class Main {
 
         } else if (joueur2.estVaincu()) {
             System.out.println("Le gagnant est : " + joueur1.getNom());
-
-        } else if (joueur1.getTerrain() == null &&
+} else if (joueur1.getTerrain() == null &&
                    joueur1.getNombreCartes() == 0 &&
                    joueur2.getTerrain() == null &&
                    joueur2.getNombreCartes() == 0) {
